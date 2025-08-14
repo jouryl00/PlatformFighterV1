@@ -1,0 +1,154 @@
+[gd_scene load_steps=24 format=3 uid="uid://dyjb3mbjp31r7"]
+
+[ext_resource type="Script" path="res://scripts/character_body_2d.gd" id="1_l78bp"]
+[ext_resource type="Texture2D" uid="uid://d0upmgffv1q1" path="res://assets/magemouseSprite.png" id="2_qeelp"]
+[ext_resource type="Script" path="res://States/state_machine.gd" id="3_hnj45"]
+[ext_resource type="Script" path="res://States/idle.gd" id="4_0vyvu"]
+[ext_resource type="Script" path="res://States/run.gd" id="5_pqssc"]
+[ext_resource type="Script" path="res://States/air.gd" id="6_nekus"]
+[ext_resource type="Script" path="res://States/jump.gd" id="7_5o68k"]
+[ext_resource type="Script" path="res://States/tilts.gd" id="8_0atkq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p33ht"]
+radius = 20.0
+height = 66.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sl2ow"]
+atlas = ExtResource("2_qeelp")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51jkl"]
+atlas = ExtResource("2_qeelp")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcoee"]
+atlas = ExtResource("2_qeelp")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nw35"]
+atlas = ExtResource("2_qeelp")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxvmr"]
+atlas = ExtResource("2_qeelp")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ty7y"]
+atlas = ExtResource("2_qeelp")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ploe"]
+atlas = ExtResource("2_qeelp")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsrm1"]
+atlas = ExtResource("2_qeelp")
+region = Rect2(144, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i3def"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sl2ow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51jkl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcoee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8nw35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxvmr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ty7y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ploe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsrm1")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_vudrs"]
+resource_name = "jab"
+length = 0.166668
+step = 0.0166667
+
+[sub_resource type="Animation" id="Animation_5wn16"]
+resource_name = "ftilt"
+length = 0.250002
+step = 0.0166667
+
+[sub_resource type="Animation" id="Animation_hp03e"]
+resource_name = "utilt"
+length = 0.333335
+step = 0.0166667
+
+[sub_resource type="Animation" id="Animation_a177d"]
+resource_name = "dtilt"
+length = 0.250002
+step = 0.0166667
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0tjlo"]
+_data = {
+"dtilt": SubResource("Animation_a177d"),
+"ftilt": SubResource("Animation_5wn16"),
+"jab": SubResource("Animation_vudrs"),
+"utilt": SubResource("Animation_hp03e")
+}
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_l78bp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 15)
+shape = SubResource("CapsuleShape2D_p33ht")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_i3def")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_0tjlo")
+}
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_hnj45")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_0vyvu")
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("5_pqssc")
+
+[node name="Air" type="Node" parent="StateMachine"]
+script = ExtResource("6_nekus")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("7_5o68k")
+
+[node name="Tilts" type="Node" parent="StateMachine"]
+script = ExtResource("8_0atkq")
+
+[node name="dirlabel" type="Label" parent="."]
+offset_left = -19.0
+offset_top = -53.0
+offset_right = 21.0
+offset_bottom = -30.0
+
+[node name="statelabel" type="Label" parent="."]
+offset_left = -19.0
+offset_top = -96.0
+offset_right = 21.0
+offset_bottom = -73.0

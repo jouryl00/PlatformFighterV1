@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://c2j12svc2kqwx"]
+
+[ext_resource type="PackedScene" uid="uid://dyjb3mbjp31r7" path="res://scenes/Player.tscn" id="1_fxcsi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cavjb"]
+size = Vector2(800, 40)
+
+[node name="TestStage" type="Node2D"]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_cavjb")
+
+[node name="Polygon2D" type="Polygon2D" parent="Ground"]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(400, 0, 400, 41, -400, 40, -400, 0)
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_fxcsi")]
+position = Vector2(0, 194)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 128)
+zoom = Vector2(1.4, 1.4)
