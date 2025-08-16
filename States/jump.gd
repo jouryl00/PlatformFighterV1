@@ -4,6 +4,7 @@ extends State
 
 func enter(_prev):
 	# velocity.y negatief zetten (omhoog)
+	player.anim.play("jump")
 	player.velocity.y = jump_velocity
 	player.jumps_left -= 1
 	# evt anim: player.get_node("AnimatedSprite2D").play("jump")

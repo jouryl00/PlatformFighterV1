@@ -1,6 +1,7 @@
 extends State
 
 func enter(_prev):
+	player.anim.play("air")
 	# anim: player.get_node("AnimatedSprite2D").play("fall")
 	pass
 

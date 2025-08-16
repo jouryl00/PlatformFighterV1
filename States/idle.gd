@@ -1,12 +1,12 @@
 extends State
 
 func enter(_prev):
-	# eventueel anim: player.get_node("AnimatedSprite2D").play("idle")
+	player.anim.play("idle")
 	pass
 
 func physics_update(delta):
 	if Input.is_action_just_pressed("jump"):
-		sm.change(get_node("../Jump"))
+		sm.change(get_node("../Prejump"))
 		return
 		
 	if player.input_dir == 0:
